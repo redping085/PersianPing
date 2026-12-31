@@ -1,4 +1,4 @@
-name: REDPING Build
+name: PersianPing Build
 on:
   workflow_dispatch:
 jobs:
@@ -50,9 +50,18 @@ jobs:
 
       - name: Change package id
         run: |
-          sed -i -E 's/(applicationId[[:space:]]*=?[[:space:]]*")com\.v2ray\.ang(")/\1com.redping.client\2/' V2rayNG/app/build.gradle.kts
+          sed -i -E 's/(applicationId[[:space:]]*=?[[:space:]]*")com\.v2ray\.ang(")/\1com.persianping.client\2/' V2rayNG/app/build.gradle.kts
           grep -n 'applicationId' V2rayNG/app/build.gradle.kts
-          grep -q 'com.redping.client' V2rayNG/app/build.gradle.kts
+          grep -q 'com.persianping.client' V2rayNG/app/build.gradle.kts
+
+      - name: Brand PersianPing
+        run: |
+          STR=V2rayNG/app/src/main/res/values/strings.xml
+          DRAWER=V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/main/component/MainDrawer.kt
+          sed -i 's|>REDPING</string>|>PersianPing</string>|' $STR
+          sed -i 's|https://t.me/REDVPN12390|https://t.me/persianping1252|' $DRAWER
+          grep -q '>PersianPing</string>' $STR
+          grep -q 't.me/persianping1252' $DRAWER
 
       - name: Build APK
         working-directory: V2rayNG
@@ -61,5 +70,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: REDPING-APK
+          name: PersianPing-APK
           path: V2rayNG/app/build/outputs/apk/**/*.apk
